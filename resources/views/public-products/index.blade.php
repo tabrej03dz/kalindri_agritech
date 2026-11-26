@@ -83,6 +83,10 @@
             font-family: Manrope, sans-serif;
         }
 
+        header .font-display {
+            font-family: Manrope, sans-serif;
+        }
+
         .product-image {
             transition: transform .45s ease;
         }
@@ -102,36 +106,31 @@
 >
 
 
+
 {{-- ============================================================ --}}
 {{-- TOP BAR --}}
 {{-- ============================================================ --}}
 
 <div
-    class="bg-forest-950
-           text-white/80"
+    class="bg-forest-950 text-white/85"
 >
 
     <div
-        class="mx-auto flex
-               max-w-7xl
-               flex-col gap-2
-               px-4 py-2.5
-               text-xs
-               sm:flex-row
-               sm:items-center
-               sm:justify-between
-               sm:px-6
+        class="mx-auto flex max-w-7xl flex-col gap-2
+               px-4 py-2.5 text-xs
+               sm:flex-row sm:items-center
+               sm:justify-between sm:px-6
                lg:px-8"
     >
 
         <div
             class="flex flex-wrap
-                   gap-4"
+                   gap-x-5 gap-y-1"
         >
 
             <a
                 href="tel:+918840702499"
-                class="hover:text-white"
+                class="transition hover:text-white"
             >
                 📞 +91 88407 02499
             </a>
@@ -139,7 +138,7 @@
 
             <a
                 href="mailto:kalindriagritechprivatelimited@gmail.com"
-                class="hover:text-white"
+                class="transition hover:text-white"
             >
                 ✉ kalindriagritechprivatelimited@gmail.com
             </a>
@@ -147,7 +146,9 @@
         </div>
 
 
-        <div class="font-semibold">
+        <div
+            class="font-semibold text-white"
+        >
             Kalindri Agritech Private Limited
         </div>
 
@@ -162,53 +163,65 @@
 
 <header
     class="sticky top-0 z-50
-           border-b border-slate-200
-           bg-white/95
-           backdrop-blur"
+           border-b border-black/5
+           bg-white/95 backdrop-blur"
 >
 
-    <div
-        class="mx-auto flex
-               max-w-7xl
-               items-center
-               justify-between
+    <nav
+        class="mx-auto flex max-w-7xl
+               items-center justify-between
                px-4 py-3
                sm:px-6 lg:px-8"
     >
+
+
+        {{-- LOGO --}}
 
         <a
             href="{{ route('home') }}"
             class="flex items-center gap-3"
         >
 
-            <img
-                src="{{ asset('images/kalindri-logo.png') }}"
-                alt="Kalindri Agritech"
-                class="h-14 w-20
-                       object-contain"
+            <div
+                class="grid h-14 w-20
+                       place-items-center
+                       overflow-hidden rounded-xl
+                       bg-white"
             >
 
+                <img
+                    src="{{ asset('images/kalindri-logo.png') }}"
+                    alt="Kalindri Agritech Private Limited"
+                    class="h-full w-full object-contain"
+                >
 
-            <div class="hidden sm:block">
+            </div>
+
+
+            <div
+                class="hidden sm:block"
+            >
 
                 <div
-                    class="text-lg
-                           font-extrabold
+                    class="font-display text-lg
+                           font-extrabold leading-none
                            text-forest-950"
                 >
+
                     KALINDRI
 
                     <span class="text-gold">
                         AGRITECH
                     </span>
+
                 </div>
 
+
                 <div
-                    class="text-[9px]
-                           font-bold
-                           uppercase
-                           tracking-[.18em]
-                           text-slate-400"
+                    class="mt-1 text-[9px]
+                           font-extrabold uppercase
+                           tracking-[.22em]
+                           text-slate-500"
                 >
                     Private Limited
                 </div>
@@ -218,23 +231,88 @@
         </a>
 
 
+        {{-- DESKTOP MENU --}}
+
         <div
-            class="flex items-center gap-2"
+            class="hidden items-center gap-7
+                   text-sm font-bold
+                   text-slate-700
+                   lg:flex"
         >
 
             <a
-                href="{{ route('home') }}"
-                class="hidden
-                       rounded-full
-                       px-4 py-2.5
-                       text-sm
-                       font-bold
-                       text-slate-600
-                       hover:bg-slate-50
-                       sm:block"
+                href="{{ route('home') }}#home"
+                class="transition hover:text-forest-700"
             >
                 Home
             </a>
+
+            <a
+                href="{{ route('home') }}#about"
+                class="transition hover:text-forest-700"
+            >
+                About
+            </a>
+
+            <a href="{{ route('home') }}#products">
+                Products
+            </a>
+
+            <a
+                href="{{ route('home') }}#quality"
+                class="transition hover:text-forest-700"
+            >
+                Why Us
+            </a>
+
+            <a
+                href="{{ route('home') }}#contact"
+                class="transition hover:text-forest-700"
+            >
+                Contact
+            </a>
+
+        </div>
+
+
+        {{-- DESKTOP RIGHT BUTTONS --}}
+
+        <div
+            class="hidden items-center gap-3
+                   lg:flex"
+        >
+
+            @auth
+
+                <a
+                    href="{{ route('dashboard') }}"
+                    class="rounded-full
+                           border border-forest-200
+                           bg-forest-50
+                           px-4 py-2.5
+                           text-sm font-extrabold
+                           text-forest-800
+                           transition
+                           hover:bg-forest-100"
+                >
+                    Dashboard
+                </a>
+
+            @else
+
+                <a
+                    href="{{ route('login') }}"
+                    class="rounded-full
+                           border border-slate-200
+                           px-4 py-2.5
+                           text-sm font-bold
+                           transition
+                           hover:bg-slate-50"
+                >
+                    Login
+                </a>
+
+            @endauth
 
 
             <a
@@ -242,14 +320,124 @@
                 class="rounded-full
                        bg-forest-700
                        px-5 py-3
-                       text-sm
-                       font-extrabold
-                       text-white
+                       text-sm font-extrabold
+                       text-white shadow-lg
                        transition
                        hover:bg-forest-800"
             >
-                Contact Us
+                Send Enquiry →
             </a>
+
+        </div>
+
+
+        {{-- MOBILE BUTTON --}}
+
+        <button
+            id="menuBtn"
+            type="button"
+            aria-label="Open Menu"
+            aria-expanded="false"
+            class="grid h-11 w-11
+                   place-items-center
+                   rounded-xl
+                   border border-slate-200
+                   text-xl
+                   lg:hidden"
+        >
+            ☰
+        </button>
+
+    </nav>
+
+
+    {{-- MOBILE MENU --}}
+
+    <div
+        id="mobileMenu"
+        class="hidden
+               border-t border-slate-100
+               bg-white p-4
+               shadow-lg
+               lg:hidden"
+    >
+
+        <div
+            class="mx-auto flex max-w-7xl
+                   flex-col text-sm font-bold"
+        >
+
+            <a
+                href="{{ route('home') }}#home"
+                class="rounded-xl
+                       px-4 py-3
+                       hover:bg-forest-50"
+            >
+                Home
+            </a>
+
+            <a
+                href="{{ route('home') }}#about"
+                class="rounded-xl
+                       px-4 py-3
+                       hover:bg-forest-50"
+            >
+                About
+            </a>
+
+            <a
+                href="{{ route('home') }}#products"
+                class="rounded-xl
+                       px-4 py-3
+                       hover:bg-forest-50"
+            >
+                Products
+            </a>
+
+            <a
+                href="{{ route('home') }}#quality"
+                class="rounded-xl
+                       px-4 py-3
+                       hover:bg-forest-50"
+            >
+                Why Us
+            </a>
+
+            <a
+                href="{{ route('home') }}#contact"
+                class="rounded-xl
+                       px-4 py-3
+                       hover:bg-forest-50"
+            >
+                Contact
+            </a>
+
+
+            @auth
+
+                <a
+                    href="{{ route('dashboard') }}"
+                    class="rounded-xl
+                           px-4 py-3
+                           text-forest-800
+                           hover:bg-forest-50"
+                >
+                    Dashboard
+                </a>
+
+            @else
+
+                <a
+                    href="{{ route('login') }}"
+                    class="rounded-xl
+                           px-4 py-3
+                           text-forest-800
+                           hover:bg-forest-50"
+                >
+                    Login
+                </a>
+
+            @endauth
 
         </div>
 
@@ -932,30 +1120,217 @@
 
 <footer
     class="bg-forest-950
-           py-8
-           text-white/60"
+           text-white/70"
 >
 
     <div
         class="mx-auto
-               flex max-w-7xl
-               flex-col gap-3
-               px-4
-               text-xs
-               sm:flex-row
-               sm:justify-between
+               max-w-7xl
+               px-4 py-14
                sm:px-6
                lg:px-8"
     >
 
-        <div>
-            © {{ date('Y') }}
-            Kalindri Agritech Private Limited.
-            All rights reserved.
+        <div
+            class="grid gap-10
+                   md:grid-cols-2
+                   lg:grid-cols-4"
+        >
+
+
+            {{-- LOGO --}}
+
+            <div>
+
+                <img
+                    src="{{ asset('images/kalindri-logo.png') }}"
+                    alt="Kalindri Agritech"
+                    class="h-24
+                           w-44
+                           rounded-xl
+                           bg-white
+                           object-contain
+                           p-2"
+                >
+
+
+                <p
+                    class="mt-4
+                           text-sm
+                           leading-7"
+                >
+                    Agriculture inputs, crop nutrition,
+                    bio products, micronutrients and
+                    crop protection solutions.
+                </p>
+
+            </div>
+
+
+            {{-- LINKS --}}
+
+            <div>
+
+                <h4
+                    class="text-sm
+                           font-extrabold
+                           text-white"
+                >
+                    Quick Links
+                </h4>
+
+
+                <div
+                    class="mt-4
+                           space-y-3
+                           text-sm"
+                >
+
+                    <a
+                        href="{{ route('home') }}#about"
+                        class="block hover:text-white"
+                    >
+                        About Company
+                    </a>
+
+                    <a
+                        href="{{ route('home') }}#products"
+                        class="block hover:text-white"
+                    >
+                        Products
+                    </a>
+
+                    <a
+                        href="{{ route('home') }}#quality"
+                        class="block hover:text-white"
+                    >
+                        Why Us
+                    </a>
+
+                    <a
+                        href="{{ route('home') }}#contact"
+                        class="block hover:text-white"
+                    >
+                        Contact
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            {{-- SEGMENTS --}}
+
+            <div>
+
+                <h4
+                    class="text-sm
+                           font-extrabold
+                           text-white"
+                >
+                    Product Segments
+                </h4>
+
+
+                <div
+                    class="mt-4
+                           space-y-3
+                           text-sm"
+                >
+
+                    <div>
+                        Humic Products
+                    </div>
+
+                    <div>
+                        Amino & Fulvic
+                    </div>
+
+                    <div>
+                        Micronutrients
+                    </div>
+
+                    <div>
+                        Bio & Crop Protection
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            {{-- CONTACT --}}
+
+            <div>
+
+                <h4
+                    class="text-sm
+                           font-extrabold
+                           text-white"
+                >
+                    Contact
+                </h4>
+
+
+                <div
+                    class="mt-4
+                           space-y-3
+                           text-sm"
+                >
+
+                    <a
+                        href="tel:+918840702499"
+                        class="block hover:text-white"
+                    >
+                        +91 88407 02499
+                    </a>
+
+
+                    <a
+                        href="mailto:kalindriagritechprivatelimited@gmail.com"
+                        class="block
+                               break-all
+                               hover:text-white"
+                    >
+                        kalindriagritechprivatelimited@gmail.com
+                    </a>
+
+
+                    <div>
+                        Kanpur Nagar,
+                        Uttar Pradesh – 208017
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div>
-            Kanpur Nagar, Uttar Pradesh
+
+        <div
+            class="mt-12
+                   flex flex-col
+                   gap-3
+                   border-t
+                   border-white/10
+                   pt-6
+                   text-xs
+                   sm:flex-row
+                   sm:justify-between"
+        >
+
+            <div>
+                © {{ date('Y') }}
+                Kalindri Agritech Private Limited.
+                All rights reserved.
+            </div>
+
+
+            <div>
+                Founder & CEO: Sudeep Kumar
+            </div>
+
         </div>
 
     </div>
@@ -984,6 +1359,98 @@
     💬
 </a>
 
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+            const menuBtn =
+                document.getElementById(
+                    'menuBtn'
+                );
+
+
+            const mobileMenu =
+                document.getElementById(
+                    'mobileMenu'
+                );
+
+
+            if (
+                menuBtn
+                &&
+                mobileMenu
+            ) {
+
+                menuBtn.addEventListener(
+                    'click',
+                    function () {
+
+                        mobileMenu
+                            .classList
+                            .toggle(
+                                'hidden'
+                            );
+
+
+                        const expanded =
+                            !mobileMenu
+                                .classList
+                                .contains(
+                                    'hidden'
+                                );
+
+
+                        menuBtn.setAttribute(
+                            'aria-expanded',
+                            expanded
+                                ? 'true'
+                                : 'false'
+                        );
+
+
+                        menuBtn.textContent =
+                            expanded
+                                ? '✕'
+                                : '☰';
+
+                    }
+                );
+
+
+                mobileMenu
+                    .querySelectorAll('a')
+                    .forEach(
+                        function (link) {
+
+                            link.addEventListener(
+                                'click',
+                                function () {
+
+                                    mobileMenu
+                                        .classList
+                                        .add(
+                                            'hidden'
+                                        );
+
+
+                                    menuBtn
+                                        .setAttribute(
+                                            'aria-expanded',
+                                            'false'
+                                        );
+
+
+                                    menuBtn.textContent =
+                                        '☰';
+
+                                }
+                            );
+
+                        }
+                    );
+
+            }
+    });
+</script>
 
 </body>
 
