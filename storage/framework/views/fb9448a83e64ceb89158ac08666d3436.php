@@ -1304,584 +1304,254 @@
 
 
 
-<section
-    id="products"
-    class="bg-white py-24"
->
+<section id="products" class="scroll-mt-24 bg-white py-24">
+    <?php
+        $activeProducts = \App\Models\Product::query()->where('is_active', true);
 
-    <div
-        class="mx-auto max-w-7xl
-               px-4 sm:px-6 lg:px-8"
-    >
+        $categories = (clone $activeProducts)
+            ->whereNotNull('category')
+            ->whereRaw("TRIM(category) <> ''")
+            ->distinct()
+            ->orderBy('category')
+            ->pluck('category');
 
-        
+        $query = request()->query();
+        $requestedCategory = $query['product_category'] ?? null;
+        unset($query['product_category']);
 
-        <div
-            class="flex flex-col gap-6
-                   lg:flex-row
-                   lg:items-end
-                   lg:justify-between"
-        >
+        $activeCategory = is_string($requestedCategory) && $categories->containsStrict($requestedCategory)
+            ? $requestedCategory
+            : null;
 
+        $displayProducts = $products;
+
+        if ($activeCategory !== null) {
+            $displayProducts = (clone $activeProducts)
+                ->where('category', $activeCategory)
+                ->orderByDesc('is_featured')
+                ->orderBy('sort_order')
+                ->orderByDesc('id')
+                ->limit(8)
+                ->get();
+        }
+
+        $tabClass = 'shrink-0 rounded-full border px-5 py-2.5 text-sm font-extrabold transition';
+        $activeTabClass = 'border-forest-700 bg-forest-700 text-white';
+        $inactiveTabClass = 'border-forest-200 bg-white text-forest-800 hover:bg-forest-50';
+    ?>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div class="max-w-3xl">
-
-                <div
-                    class="text-xs font-extrabold
-                           uppercase tracking-[.22em]
-                           text-forest-700"
-                >
+                <div class="text-xs font-extrabold uppercase tracking-[.22em] text-forest-700">
                     Product Catalogue
                 </div>
 
-
-                <h2
-                    class="mt-4 text-3xl
-                           font-extrabold
-                           text-slate-950
-                           sm:text-5xl"
-                >
+                <h2 class="mt-4 text-3xl font-extrabold text-slate-950 sm:text-5xl">
                     Kalindri Agritech Product Range
                 </h2>
 
-
-                <p
-                    class="mt-5 max-w-2xl
-                           text-base leading-8
-                           text-slate-600"
-                >
-                    Explore some of our agriculture inputs,
-                    crop nutrition, bio products,
-                    micronutrients and crop protection
-                    solutions.
+                <p class="mt-5 max-w-2xl text-base leading-8 text-slate-600">
+                    Explore some of our agriculture inputs, crop nutrition, bio products,
+                    micronutrients and crop protection solutions.
                 </p>
-
             </div>
-
 
             <a
                 href="<?php echo e(route('catalog.index')); ?>"
-                class="inline-flex items-center
-                       justify-center gap-2
-                       rounded-full
-                       border border-forest-200
-                       bg-forest-50
-                       px-6 py-3.5
-                       text-sm font-extrabold
-                       text-forest-800
-                       transition
-                       hover:bg-forest-700
-                       hover:text-white"
+                class="inline-flex items-center justify-center gap-2 rounded-full border border-forest-200 bg-forest-50 px-6 py-3.5 text-sm font-extrabold text-forest-800 transition hover:bg-forest-700 hover:text-white"
             >
-                View All Products
-
-                <span>
-                    →
-                </span>
+                View All Products <span aria-hidden="true">→</span>
             </a>
-
         </div>
 
-
-        
-        
-        
-
-        <div
-            class="mt-12 grid gap-6
-                   md:grid-cols-2
-                   lg:grid-cols-3
-                   xl:grid-cols-4"
-        >
-
-            <?php $__empty_1 = true; $__currentLoopData = $products; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $product): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
-
-                <article
-                    class="product-card
-                           group overflow-hidden
-                           rounded-[1.6rem]
-                           border border-slate-100
-                           bg-white shadow-sm
-                           transition duration-300
-                           hover:-translate-y-1
-                           hover:border-forest-200
-                           hover:shadow-soft"
+        <?php if($categories->isNotEmpty()): ?>
+            <nav aria-label="Product categories" class="mt-8 flex gap-2 overflow-x-auto p-1">
+                <a
+                    href="<?php echo e(route('home', $query)); ?>#products"
+                    <?php if($activeCategory === null): ?> aria-current="true" <?php endif; ?>
+                    class="<?php echo e($tabClass); ?> <?php echo e($activeCategory === null ? $activeTabClass : $inactiveTabClass); ?>"
                 >
+                    All Products
+                </a>
 
-                    
-
+                <?php $__currentLoopData = $categories; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $category): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
                     <a
-                        href="<?php echo e(route(
-                            'catalog.show',
-                            $product
-                        )); ?>"
-                        class="relative block
-                               aspect-[4/3]
-                               overflow-hidden
-                               bg-gradient-to-br
-                               from-slate-50
-                               to-forest-50"
+                        href="<?php echo e(route('home', array_merge($query, ['product_category' => $category]))); ?>#products"
+                        <?php if($activeCategory === $category): ?> aria-current="true" <?php endif; ?>
+                        class="<?php echo e($tabClass); ?> <?php echo e($activeCategory === $category ? $activeTabClass : $inactiveTabClass); ?>"
                     >
+                        <?php echo e($category); ?>
 
+                    </a>
+                <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+            </nav>
+        <?php endif; ?>
+
+        <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <?php $__empty_1 = true; $__currentLoopData = $displayProducts; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $index => $product): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); $__empty_1 = false; ?>
+                <article class="product-card group overflow-hidden rounded-[1.6rem] border border-slate-100 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-forest-200 hover:shadow-soft">
+                    <a
+                        href="<?php echo e(route('catalog.show', $product)); ?>"
+                        class="relative block aspect-[4/3] overflow-hidden bg-gradient-to-br from-slate-50 to-forest-50"
+                    >
                         <?php if($product->image_url): ?>
-
                             <img
                                 src="<?php echo e($product->image_url); ?>"
                                 alt="<?php echo e($product->name); ?>"
                                 loading="lazy"
-                                class="product-card-image
-                                       h-full w-full
-                                       object-cover"
+                                class="product-card-image h-full w-full object-cover"
                             >
-
                         <?php else: ?>
-
-                            <div
-                                class="flex h-full w-full
-                                       items-center
-                                       justify-center
-                                       bg-gradient-to-br
-                                       from-forest-50
-                                       via-white
-                                       to-kal-100"
-                            >
-
+                            <div class="flex h-full w-full items-center justify-center bg-gradient-to-br from-forest-50 via-white to-kal-100">
                                 <div class="text-center">
-
-                                    <div
-                                        class="mx-auto grid
-                                               h-20 w-20
-                                               place-items-center
-                                               rounded-full
-                                               bg-white
-                                               text-2xl
-                                               font-extrabold
-                                               text-forest-700
-                                               shadow"
-                                    >
-                                        <?php echo e(strtoupper(
-                                            mb_substr(
-                                                $product->name,
-                                                0,
-                                                1
-                                            )
-                                        )); ?>
+                                    <div class="mx-auto grid h-20 w-20 place-items-center rounded-full bg-white text-2xl font-extrabold text-forest-700 shadow">
+                                        <?php echo e(strtoupper(mb_substr($product->name, 0, 1))); ?>
 
                                     </div>
-
-                                    <div
-                                        class="mt-3
-                                               text-[10px]
-                                               font-bold
-                                               uppercase
-                                               tracking-wider
-                                               text-forest-700/60"
-                                    >
+                                    <div class="mt-3 text-[10px] font-bold uppercase tracking-wider text-forest-700/60">
                                         Kalindri Agritech
                                     </div>
-
                                 </div>
-
                             </div>
-
                         <?php endif; ?>
-
 
                         <?php if($product->is_featured): ?>
-
-                            <div
-                                class="absolute left-4 top-4
-                                       rounded-full
-                                       bg-yellow-400
-                                       px-3 py-1.5
-                                       text-[10px]
-                                       font-extrabold
-                                       uppercase
-                                       text-forest-950
-                                       shadow"
-                            >
+                            <div class="absolute left-4 top-4 rounded-full bg-yellow-400 px-3 py-1.5 text-[10px] font-extrabold uppercase text-forest-950 shadow">
                                 ★ Featured
                             </div>
-
                         <?php endif; ?>
 
-
-                        <?php if($product->category): ?>
-
-                            <div
-                                class="absolute bottom-4
-                                       right-4
-                                       rounded-full
-                                       bg-white/95
-                                       px-3 py-1.5
-                                       text-[10px]
-                                       font-extrabold
-                                       uppercase
-                                       tracking-wide
-                                       text-forest-800
-                                       shadow"
-                            >
+                        <?php if(filled($product->category)): ?>
+                            <div class="absolute bottom-4 right-4 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wide text-forest-800 shadow">
                                 <?php echo e($product->category); ?>
 
                             </div>
-
                         <?php endif; ?>
-
                     </a>
 
-
-                    
-
                     <div class="p-6">
-
-                        <div
-                            class="flex items-center
-                                   justify-between gap-3"
-                        >
-
-                            <div
-                                class="grid h-10 w-10
-                                       place-items-center
-                                       rounded-xl
-                                       bg-forest-50
-                                       text-sm
-                                       font-extrabold
-                                       text-forest-700"
-                            >
-                                <?php echo e(str_pad(
-                                    $index + 1,
-                                    2,
-                                    '0',
-                                    STR_PAD_LEFT
-                                )); ?>
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="grid h-10 w-10 place-items-center rounded-xl bg-forest-50 text-sm font-extrabold text-forest-700">
+                                <?php echo e(str_pad($index + 1, 2, '0', STR_PAD_LEFT)); ?>
 
                             </div>
 
-
                             <?php if($product->stock > 0): ?>
-
-                                <span
-                                    class="rounded-full
-                                           bg-emerald-50
-                                           px-2.5 py-1
-                                           text-[10px]
-                                           font-bold
-                                           text-emerald-700"
-                                >
+                                <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700">
                                     Available
                                 </span>
-
                             <?php else: ?>
-
-                                <span
-                                    class="rounded-full
-                                           bg-slate-100
-                                           px-2.5 py-1
-                                           text-[10px]
-                                           font-bold
-                                           text-slate-500"
-                                >
+                                <span class="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-bold text-slate-500">
                                     Contact Us
                                 </span>
-
                             <?php endif; ?>
-
                         </div>
 
-
-                        <a
-                            href="<?php echo e(route(
-                                'catalog.show',
-                                $product
-                            )); ?>"
-                        >
-
-                            <h3
-                                class="mt-5 text-xl
-                                       font-extrabold
-                                       text-slate-950
-                                       transition
-                                       group-hover:text-forest-700"
-                            >
+                        <a href="<?php echo e(route('catalog.show', $product)); ?>">
+                            <h3 class="mt-5 text-xl font-extrabold text-slate-950 transition group-hover:text-forest-700">
                                 <?php echo e($product->name); ?>
 
                             </h3>
-
                         </a>
 
-
-                        <p
-                            class="mt-2 min-h-[48px]
-                                   text-sm leading-6
-                                   text-slate-500"
-                        >
-                            <?php echo e($product->short_description
-                                ?: \Illuminate\Support\Str::limit(
-                                    $product->description
-                                        ?: 'Contact us for complete product details.',
-                                    100
-                                )); ?>
+                        <p class="mt-2 min-h-[48px] text-sm leading-6 text-slate-500">
+                            <?php echo e($product->short_description ?: \Illuminate\Support\Str::limit(
+                                $product->description ?: 'Contact us for complete product details.',
+                                100
+                            )); ?>
 
                         </p>
 
-
                         <?php if($product->price !== null): ?>
-
                             <div class="mt-4">
-
-                                <span
-                                    class="text-lg
-                                           font-extrabold
-                                           text-forest-800"
-                                >
-                                    ₹<?php echo e(number_format(
-                                        (float) $product->price,
-                                        2
-                                    )); ?>
+                                <span class="text-lg font-extrabold text-forest-800">
+                                    ₹<?php echo e(number_format((float) $product->price, 2)); ?>
 
                                 </span>
 
                                 <?php if($product->unit): ?>
-
-                                    <span
-                                        class="text-xs
-                                               font-semibold
-                                               text-slate-400"
-                                    >
+                                    <span class="text-xs font-semibold text-slate-400">
                                         / <?php echo e($product->unit); ?>
 
                                     </span>
-
                                 <?php endif; ?>
-
                             </div>
-
                         <?php endif; ?>
 
-
-                        <div
-                            class="mt-5 flex
-                                   items-center
-                                   justify-between
-                                   gap-3
-                                   border-t
-                                   border-slate-100
-                                   pt-4"
-                        >
-
+                        <div class="mt-5 flex items-center justify-between gap-3 border-t border-slate-100 pt-4">
                             <a
-                                href="<?php echo e(route(
-                                    'catalog.show',
-                                    $product
-                                )); ?>"
-                                class="text-sm
-                                       font-extrabold
-                                       text-forest-700
-                                       hover:text-forest-900"
+                                href="<?php echo e(route('catalog.show', $product)); ?>"
+                                class="text-sm font-extrabold text-forest-700 hover:text-forest-900"
                             >
                                 View Details →
                             </a>
 
-
                             <button
                                 type="button"
                                 data-product-name="<?php echo e($product->name); ?>"
-                                class="productEnquiryBtn
-                                       text-xs
-                                       font-bold
-                                       text-slate-500
-                                       hover:text-forest-700"
+                                class="productEnquiryBtn text-xs font-bold text-slate-500 hover:text-forest-700"
                             >
                                 Enquire
                             </button>
-
                         </div>
-
                     </div>
-
                 </article>
-
             <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); if ($__empty_1): ?>
+                <div class="col-span-full rounded-[2rem] border-2 border-dashed border-slate-200 bg-slate-50 px-6 py-16 text-center">
+                    <div class="text-4xl">🌱</div>
+                    <h3 class="mt-4 text-xl font-extrabold text-slate-900">
+                        <?php echo e($activeCategory === null ? 'Products are being updated' : 'No products available in this category'); ?>
 
-                <div
-                    class="col-span-full
-                           rounded-[2rem]
-                           border-2
-                           border-dashed
-                           border-slate-200
-                           bg-slate-50
-                           px-6 py-16
-                           text-center"
-                >
-
-                    <div class="text-4xl">
-                        🌱
-                    </div>
-
-                    <h3
-                        class="mt-4 text-xl
-                               font-extrabold
-                               text-slate-900"
-                    >
-                        Products are being updated
                     </h3>
-
-                    <p
-                        class="mt-2 text-sm
-                               text-slate-500"
-                    >
+                    <p class="mt-2 text-sm text-slate-500">
                         Please contact us for our latest products.
                     </p>
-
                 </div>
-
             <?php endif; ?>
-
         </div>
-
-
-        
 
         <?php if($totalProducts > 8): ?>
-
-            <div
-                class="mt-12 text-center"
-            >
-
+            <div class="mt-12 text-center">
                 <a
                     href="<?php echo e(route('catalog.index')); ?>"
-                    class="inline-flex
-                           items-center
-                           justify-center
-                           gap-3
-                           rounded-full
-                           bg-forest-700
-                           px-8 py-4
-                           text-sm
-                           font-extrabold
-                           text-white
-                           shadow-lg
-                           transition
-                           hover:-translate-y-0.5
-                           hover:bg-forest-800"
+                    class="inline-flex items-center justify-center gap-3 rounded-full bg-forest-700 px-8 py-4 text-sm font-extrabold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-forest-800"
                 >
-                    View All
-                    <?php echo e(number_format($totalProducts)); ?>
-
-                    Products
-
-                    <span>
-                        →
-                    </span>
-
+                    View All <?php echo e(number_format($totalProducts)); ?> Products
+                    <span aria-hidden="true">→</span>
                 </a>
-
             </div>
-
         <?php endif; ?>
 
-
-        
-
-        <div
-            class="mt-14
-                   rounded-[2rem]
-                   bg-forest-950
-                   p-7 text-white
-                   lg:p-10"
-        >
-
-            <div
-                class="grid gap-8
-                       lg:grid-cols-[.9fr_1.1fr]
-                       lg:items-center"
-            >
-
+        <div class="mt-14 rounded-[2rem] bg-forest-950 p-7 text-white lg:p-10">
+            <div class="grid gap-8 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
                 <div>
-
-                    <div
-                        class="text-xs
-                               font-extrabold
-                               uppercase
-                               tracking-[.2em]
-                               text-yellow-400"
-                    >
+                    <div class="text-xs font-extrabold uppercase tracking-[.2em] text-yellow-400">
                         Product Segments
                     </div>
-
-
-                    <h3
-                        class="mt-3
-                               text-2xl
-                               font-extrabold
-                               sm:text-3xl"
-                    >
+                    <h3 class="mt-3 text-2xl font-extrabold sm:text-3xl">
                         Complete crop solution product range.
                     </h3>
-
-
-                    <p
-                        class="mt-4 text-sm
-                               leading-7
-                               text-white/65"
-                    >
-                        Contact our team for product pack size,
-                        formulation, dosage, crop recommendation,
-                        dealer pricing and availability.
+                    <p class="mt-4 text-sm leading-7 text-white/65">
+                        Contact our team for product pack size, formulation, dosage,
+                        crop recommendation, dealer pricing and availability.
                     </p>
-
                 </div>
 
-
-                <div
-                    class="grid grid-cols-2
-                           gap-3 text-sm
-                           sm:grid-cols-3"
-                >
-
-                    <div class="rounded-xl bg-white/10 p-4">
-                        ✔ Humic Acid
-                    </div>
-
-                    <div class="rounded-xl bg-white/10 p-4">
-                        ✔ Humic Liquid
-                    </div>
-
-                    <div class="rounded-xl bg-white/10 p-4">
-                        ✔ Amino Acid
-                    </div>
-
-                    <div class="rounded-xl bg-white/10 p-4">
-                        ✔ Amino Fulvic
-                    </div>
-
-                    <div class="rounded-xl bg-white/10 p-4">
-                        ✔ Micronutrients
-                    </div>
-
-                    <div class="rounded-xl bg-white/10 p-4">
-                        ✔ Chelated Zinc
-                    </div>
-
-                    <div class="rounded-xl bg-white/10 p-4">
-                        ✔ Bio Products
-                    </div>
-
-                    <div class="rounded-xl bg-white/10 p-4">
-                        ✔ Bio Pesticide
-                    </div>
-
-                    <div class="rounded-xl bg-white/10 p-4">
-                        ✔ Granules
-                    </div>
-
+                <div class="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
+                    <div class="rounded-xl bg-white/10 p-4">✔ Humic Acid</div>
+                    <div class="rounded-xl bg-white/10 p-4">✔ Humic Liquid</div>
+                    <div class="rounded-xl bg-white/10 p-4">✔ Amino Acid</div>
+                    <div class="rounded-xl bg-white/10 p-4">✔ Amino Fulvic</div>
+                    <div class="rounded-xl bg-white/10 p-4">✔ Micronutrients</div>
+                    <div class="rounded-xl bg-white/10 p-4">✔ Chelated Zinc</div>
+                    <div class="rounded-xl bg-white/10 p-4">✔ Bio Products</div>
+                    <div class="rounded-xl bg-white/10 p-4">✔ Bio Pesticide</div>
+                    <div class="rounded-xl bg-white/10 p-4">✔ Granules</div>
                 </div>
-
             </div>
-
         </div>
-
     </div>
-
 </section>
 
 
