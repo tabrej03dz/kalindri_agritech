@@ -304,10 +304,10 @@
         >
 
             <a
-                href="tel:+918840702499"
+                href="tel:+917080988297"
                 class="transition hover:text-white"
             >
-                📞 +91 88407 02499
+                📞 +91 70809 88297
             </a>
 
 
@@ -1194,7 +1194,7 @@
                                    text-xl
                                    font-extrabold"
                         >
-                            +91 88407 02499
+                            +91 70809 88297
                         </div>
 
                     </div>
@@ -1926,7 +1926,7 @@
 
 
                         <a
-                            href="tel:+918840702499"
+                            href="tel:+917080988297"
                             class="block
                                    rounded-2xl
                                    bg-white/10
@@ -1940,7 +1940,7 @@
                             <span
                                 class="ml-2 font-bold"
                             >
-                                +91 88407 02499
+                                +91 70809 88297
                             </span>
 
                         </a>
@@ -2542,10 +2542,10 @@
                 >
 
                     <a
-                        href="tel:+918840702499"
+                        href="tel:+917080988297"
                         class="block hover:text-white"
                     >
-                        +91 88407 02499
+                        +91 70809 88297
                     </a>
 
 
@@ -2607,7 +2607,7 @@
 
 
 <a
-    href="https://wa.me/918840702499?text=<?php echo e(urlencode('Hello Kalindri Agritech, I want information about your agriculture products.')); ?>"
+    href="https://wa.me/917080988297?text=<?php echo e(urlencode('Hello Kalindri Agritech, I want information about your agriculture products.')); ?>"
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Chat on WhatsApp"

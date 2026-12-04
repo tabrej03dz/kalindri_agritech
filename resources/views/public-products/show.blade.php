@@ -119,10 +119,10 @@
         >
 
             <a
-                href="tel:+918840702499"
+                href="tel:+917080988297"
                 class="transition hover:text-white"
             >
-                📞 +91 88407 02499
+                📞 +91 70809 88297
             </a>
 
 
@@ -976,7 +976,7 @@
 
 
                         <a
-                            href="https://wa.me/918840702499?text={{ urlencode(
+                            href="https://wa.me/917080988297?text={{ urlencode(
                                 'Hello Kalindri Agritech, I want information about ' .
                                 $product->name .
                                 '.'
@@ -1091,7 +1091,7 @@
 
 
                     <a
-                        href="tel:+918840702499"
+                        href="tel:+917080988297"
                         class="mt-6
                                block
                                rounded-xl
@@ -1102,7 +1102,7 @@
                                transition
                                hover:bg-white/15"
                     >
-                        📞 +91 88407 02499
+                        📞 +91 70809 88297
                     </a>
 
 
@@ -1526,10 +1526,10 @@
                 >
 
                     <a
-                        href="tel:+918840702499"
+                        href="tel:+917080988297"
                         class="block hover:text-white"
                     >
-                        +91 88407 02499
+                        +91 70809 88297
                     </a>
 
 

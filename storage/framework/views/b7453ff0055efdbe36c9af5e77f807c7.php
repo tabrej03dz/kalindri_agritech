@@ -129,10 +129,10 @@
         >
 
             <a
-                href="tel:+918840702499"
+                href="tel:+917080988297"
                 class="transition hover:text-white"
             >
-                📞 +91 88407 02499
+                📞 +91 70809 88297
             </a>
 
 
@@ -1289,10 +1289,10 @@
                 >
 
                     <a
-                        href="tel:+918840702499"
+                        href="tel:+917080988297"
                         class="block hover:text-white"
                     >
-                        +91 88407 02499
+                        +91 70809 88297
                     </a>
 
 
@@ -1352,7 +1352,7 @@
 
 
 <a
-    href="https://wa.me/918840702499?text=<?php echo e(urlencode('Hello Kalindri Agritech, I want information about your products.')); ?>"
+    href="https://wa.me/917080988297?text=<?php echo e(urlencode('Hello Kalindri Agritech, I want information about your products.')); ?>"
     target="_blank"
     rel="noopener noreferrer"
     class="fixed
